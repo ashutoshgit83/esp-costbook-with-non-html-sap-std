@@ -1,0 +1,69 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:l="sap.ui.layout">
+
+    <Dialog
+        id="uploadDialog"
+        title="Upload Cost Bookings"
+        contentWidth="850px"
+        contentHeight="500px"
+        resizable="true"
+        draggable="true">
+
+        <VBox class="sapUiSmallMargin">
+            <!-- Step 1: Template Download -->
+            <Title text="Step 1: Download Template" level="H5" class="sapUiSmallMarginBottom"/>
+            <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                <Button text="Download Template" icon="sap-icon://download" type="Emphasized"
+                        press=".onDownloadTemplate"/>
+                <Text text="  Fill in your data, then upload below." class="sapUiSmallMarginBegin"/>
+            </HBox>
+
+            <!-- Step 2: File Upload -->
+            <Title text="Step 2: Select Excel File" level="H5" class="sapUiTinyMarginTop sapUiSmallMarginBottom"/>
+            <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                <u:FileUploader id="fileUploader" fileType="xlsx,xls"
+                    placeholder="Choose .xlsx file" style="Emphasized"
+                    change=".onFileSelected" width="300px"/>
+                <Button text="Upload" icon="sap-icon://upload" type="Accept"
+                        press=".onUploadRecords" class="sapUiSmallMarginBegin"/>
+            </HBox>
+
+            <!-- Preview -->
+            <Title text="Preview" level="H5" class="sapUiTinyMarginTop"/>
+            <Text id="previewCount" text="0 records parsed" class="sapUiTinyMarginBottom"/>
+            <Table id="previewTable" growing="true" growingThreshold="20"
+                   noDataText="No data — select an Excel file to preview"
+                   items="{uploadModel>/records}">
+                <columns>
+                    <Column width="80px"><Text text="Status"/></Column>
+                    <Column><Text text="Employee"/></Column>
+                    <Column><Text text="Department"/></Column>
+                    <Column><Text text="Chapter Lead"/></Column>
+                    <Column><Text text="Rate"/></Column>
+                    <Column><Text text="Vendor"/></Column>
+                    <Column><Text text="Error"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem highlight="{uploadModel>_highlight}">
+                        <cells>
+                            <Text text="{uploadModel>_status}"/>
+                            <Text text="{uploadModel>employeeName}"/>
+                            <Text text="{uploadModel>departmentGroup}"/>
+                            <Text text="{uploadModel>chapterLead}"/>
+                            <Text text="{uploadModel>rate}"/>
+                            <Text text="{uploadModel>vendorName}"/>
+                            <Text text="{uploadModel>_error}" wrapping="true"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+
+        <beginButton>
+            <Button text="Close" press=".onCloseUploadDialog"/>
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>
